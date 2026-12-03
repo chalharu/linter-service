@@ -15,7 +15,7 @@ base_image=$(textlint_base_image)
 min_release_age_days=$(textlint_install_npm_min_release_age_days)
 build_context="$RUNNER_TEMP/textlint-image"
 # renovate: datasource=npm depName=textlint
-textlint_version="16.1.3"
+textlint_version="16.1.4"
 
 if "$container_bin" image inspect "$image_ref" >/dev/null 2>&1; then
   exit 0
