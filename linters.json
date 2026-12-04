@@ -116,6 +116,16 @@
 				"enabled": true
 			}
 		},
+		"bash-syntax": {
+			"sarif": {
+				"enabled": true
+			}
+		},
+		"gitleaks": {
+			"sarif": {
+				"enabled": true
+			}
+		},
 		"editorconfig-checker": {
 			"sarif": {
 				"enabled": true

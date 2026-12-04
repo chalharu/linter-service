@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "automationDetails": {
+        "id": "linter-service/bash-syntax"
+      },
+      "results": [
+        {
+          "level": "error",
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "bad.sh"
+                },
+                "region": {
+                  "startColumn": 1,
+                  "startLine": 5
+                }
+              }
+            }
+          ],
+          "message": {
+            "text": "syntax error: unexpected end of file from `if' command on line 3"
+          },
+          "properties": {
+            "linter_name": "bash-syntax"
+          },
+          "ruleId": "bash-syntax/diagnostic"
+        }
+      ],
+      "tool": {
+        "driver": {
+          "informationUri": "https://github.com/chalharu/linter-service",
+          "name": "linter-service/bash-syntax",
+          "rules": [
+            {
+              "id": "bash-syntax/diagnostic",
+              "name": "bash-syntax/diagnostic",
+              "shortDescription": {
+                "text": "bash-syntax/diagnostic"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "version": "2.1.0"
+}

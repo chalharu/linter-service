@@ -1,0 +1,3 @@
+# gitleaks test fixtures for this linter must never be scanned as real
+# leaks: the fail fixture intentionally contains a fake private key.
+gitleaks/tests/

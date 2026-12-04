@@ -64,6 +64,7 @@ GitHub App Webhook を Cloudflare Worker が受け、この repository へ
 | linter | 対象ファイル | 設定ファイル | 初期選択 |
 | --- | --- | --- | --- |
 | `actionlint` | `.github/workflows/*.yml`, `.github/workflows/*.yaml` | `.github/actionlint.yaml`, `.github/actionlint.yml` | ✅ |
+| `bash-syntax` | `*.bash`, `*.ksh`, `*.sh` | なし | ✅ |
 | `biome` | `*.js`, `*.jsx`, `*.ts`, `*.tsx`, `*.json`, `*.jsonc`, `*.cjs`, `*.cts`, `*.mjs`, `*.mts` | `biome.json`, `biome.jsonc`, `.biome.json`, `.biome.jsonc` | ✅ |
 | `cargo-clippy` | `*.rs` | `clippy.toml`, `.clippy.toml`, `rust-toolchain.toml`, `rust-toolchain`, 対象 `Cargo.toml` の親方向の `.cargo/config`, `.cargo/config.toml` | ✅ |
 | `cargo-coupling` | `*.rs` | 対象 `Cargo.toml` の親方向の `.coupling.toml`, `coupling.toml`, `.cargo/config`, `.cargo/config.toml`、repo root の `.github/linter-service.yaml`, `.github/linter-service.yml`, `.github/linter-service.json` | ✅ |
@@ -72,6 +73,7 @@ GitHub App Webhook を Cloudflare Worker が受け、この repository へ
 | `dotenv-linter` | `.env`, `.env.*` | なし | ✅ |
 | `editorconfig-checker` | upstream default exclude に含まれない file | 対象 file の親 directory ごとの `.editorconfig`, repo root の `.editorconfig-checker.json`, `.ecrc` | ✅ |
 | `ghalint` | `.github/workflows/*.yml`, `.github/workflows/*.yaml` | 左から順に `.ghalint.yaml`, `.ghalint.yml`, `ghalint.yaml`, `ghalint.yml`, `.github/ghalint.yaml`, `.github/ghalint.yml` | ✅ |
+| `gitleaks` | `.git` とバイナリ拡張子を除く全ファイル（検出時は worktree 全体を走査） | 左から順に `.gitleaks.toml`, `gitleaks.toml`（なければ既定ルール） | ✅ |
 | `hadolint` | `Dockerfile`, `Dockerfile.*`, `Containerfile`, `Containerfile.*`, `*.dockerfile`, `*.containerfile` | 対象 file の親方向の `.hadolint.yaml`, `.hadolint.yml` | ✅ |
 | `helmlint` | `Chart.yaml`, `Chart.lock`, `values*.yaml`, `values*.yml`, `values.schema.json`, `templates/**`, `crds/**`, `charts/**` | なし | ✅ |
 | `lizard` | `linters.lizard.languages` で選んだ言語に対応する source file | `.github/linter-service.yaml`, `.github/linter-service.yml`, `.github/linter-service.json`, repo root の `whitelizard.txt` | ❌ |
@@ -100,6 +102,8 @@ GitHub App Webhook を Cloudflare Worker が受け、この repository へ
 | `editorconfig-checker` | `PassedFiles` 制限、`NoColor` 強制。 |
 | `helmlint` | changed file から親方向の `Chart.yaml` を解決し、chart directory ごとに重複排除して `helm lint` 実行。 |
 | `biome` | native `--reporter=sarif --reporter-file=...` を前提に実行する。 |
+| `bash-syntax` | 選択 file ごとに `bash -n` を実行する。 |
+| `gitleaks` | 変更 file を契機に worktree 全体を `--no-git` で走査する（secret は repo 全体の性質のため）。repo 配置の `.gitleaks.toml` / `gitleaks.toml`（custom rule・allowlist 含む）を優先し、なければ既定ルールで実行する。`.gitleaksignore` は scanner が尊重する。binary は checksum 検証付きの pinned release download で導入する。 |
 | `lizard` | default disabled。repo 側の `linters.lizard.languages` で選んだ言語だけを対象にし、repo root の `whitelizard.txt` をそのまま利用する。 |
 | `markdownlint-cli2` | 静的 config のみ対応、`.cjs`, `.mjs` 非対応、`globs` 不使用。 |
 | `renovate` | selected static config ごとに isolated container 内で `RENOVATE_CONFIG_FILE` を固定した上で `--platform=local --dry-run=extract` 実行する。container image は pin した `node:24-bookworm-slim` base から build し、`cache-` prefix の GHCR cache tag を優先利用する。cache image は open PR と branch HEAD に対応する tag だけを残す。`package.json` の `renovate` field は対象外。 |
