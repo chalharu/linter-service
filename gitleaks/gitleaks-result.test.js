@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const { execFileSync } = require("node:child_process");
 const test = require("node:test");
 
-const { fs, makeTempRepo, path, writeFile } = require("../.github/scripts/cargo-linter-test-lib.js");
+const { makeTempRepo, path, writeFile } = require("../.github/scripts/cargo-linter-test-lib.js");
 
 const resultScript = path.join(__dirname, "gitleaks-result.js");
 

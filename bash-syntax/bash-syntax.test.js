@@ -3,7 +3,6 @@ const { execFileSync } = require("node:child_process");
 const {
 	assert,
 	cleanupTempRepo,
-	fs,
 	makeTempRepo,
 	path,
 	writeFile,

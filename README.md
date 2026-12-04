@@ -103,7 +103,7 @@ GitHub App Webhook を Cloudflare Worker が受け、この repository へ
 | `helmlint` | changed file から親方向の `Chart.yaml` を解決し、chart directory ごとに重複排除して `helm lint` 実行。 |
 | `biome` | native `--reporter=sarif --reporter-file=...` を前提に実行する。 |
 | `bash-syntax` | 選択 file ごとに `bash -n` を実行する。 |
-| `gitleaks` | 変更 file を契機に worktree 全体を `--no-git` で走査する（secret は repo 全体の性質のため）。repo 配置の `.gitleaks.toml` / `gitleaks.toml`（custom rule・allowlist 含む）を優先し、なければ既定ルールで実行する。`.gitleaksignore` は scanner が尊重する。binary は checksum 検証付きの pinned release download で導入する。 |
+| `gitleaks` | 選択 file を scratch tree に複写して単一 `--no-git` 走査する（framework の exclude 済み。fixture は選択対象外）。repo 配置の `.gitleaks.toml` / `gitleaks.toml`（custom rule・allowlist 含む）を同梱し、なければ既定ルールで実行する。binary は checksum 検証付きの pinned release download で導入する。 |
 | `lizard` | default disabled。repo 側の `linters.lizard.languages` で選んだ言語だけを対象にし、repo root の `whitelizard.txt` をそのまま利用する。 |
 | `markdownlint-cli2` | 静的 config のみ対応、`.cjs`, `.mjs` 非対応、`globs` 不使用。 |
 | `renovate` | selected static config ごとに isolated container 内で `RENOVATE_CONFIG_FILE` を固定した上で `--platform=local --dry-run=extract` 実行する。container image は pin した `node:24-bookworm-slim` base から build し、`cache-` prefix の GHCR cache tag を優先利用する。cache image は open PR と branch HEAD に対応する tag だけを残す。`package.json` の `renovate` field は対象外。 |

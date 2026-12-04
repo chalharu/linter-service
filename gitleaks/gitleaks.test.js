@@ -251,6 +251,30 @@ test("gitleaks.sh run passes the repository config when present", () => {
 	}
 });
 
+test("gitleaks.sh run skips files that no longer exist", () => {
+	const context = makeTempRepo("gitleaks-run-missing-");
+
+	createGitleaksStub(context.binDir, "[]");
+	writeFile(path.join(context.repoDir, "ok.txt"), "clean\n");
+
+	try {
+		const output = execFileSync("bash", [runPath, "deleted.txt"], {
+			cwd: context.repoDir,
+			encoding: "utf8",
+			env: createEnv(context, {
+				GITLEAKS_ARGS_LOG: path.join(context.tempDir, "args.log"),
+				GITLEAKS_FINDINGS: "no",
+			}),
+		});
+		assert.deepEqual(JSON.parse(output), {
+			details: "",
+			exit_code: 0,
+		});
+	} finally {
+		cleanupTempRepo(context.tempDir);
+	}
+});
+
 test("gitleaks.sh run surfaces scanner errors without a report", () => {
 	const context = makeTempRepo("gitleaks-run-error-");
 

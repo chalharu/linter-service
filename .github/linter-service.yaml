@@ -4,6 +4,14 @@ global:
     - "**/tests/*/target/**"
     - "**/tests/*/sarif.json"
 linters:
+  gitleaks:
+    # Intentional fake-secret fixtures: the redaction unit test below needs
+    # a realistic token string, and the worker example needs a PEM-shaped
+    # placeholder. A real leak pasted into these files would not be caught;
+    # keep them free of anything genuine.
+    exclude_paths:
+      - ".github/scripts/run-linter-batch.test.js"
+      - "worker/.dev.vars.example"
   lizard:
     disabled: false
     languages:
