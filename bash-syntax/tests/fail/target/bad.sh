@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+if true; then
+echo "bash-syntax fixture broken"

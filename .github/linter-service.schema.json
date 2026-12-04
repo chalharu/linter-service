@@ -45,7 +45,9 @@
 			"type": "string",
 			"enum": [
 				"actionlint",
+				"bash-syntax",
 				"ghalint",
+				"gitleaks",
 				"hadolint",
 				"helmlint",
 				"lizard",
