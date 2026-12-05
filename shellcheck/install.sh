@@ -8,7 +8,7 @@ source "$script_dir/common.sh"
 
 : "${RUNNER_TEMP:?RUNNER_TEMP is required}"
 # renovate: datasource=github-releases depName=koalaman/shellcheck
-shellcheck_version="v0.11.0"
+shellcheck_version="v0.12.0"
 asset="shellcheck-${shellcheck_version}.linux.x86_64.tar.gz"
 archive_path="$RUNNER_TEMP/$asset"
 extract_dir="$RUNNER_TEMP/shellcheck-extract"
