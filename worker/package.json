@@ -28,7 +28,7 @@
   },
   "homepage": "https://github.com/chalharu/linter-service#readme",
   "dependencies": {
-    "jose": "6.2.19"
+    "jose": "6.3.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
