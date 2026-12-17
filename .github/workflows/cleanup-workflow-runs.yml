@@ -18,7 +18,7 @@ jobs:
       - name: Delete workflow runs older than 1 day
         # The upstream action uses created_at rather than updated_at, so one day
         # is the closest equivalent to the previous 24-hour retention window.
-        uses: Mattraks/delete-workflow-runs@b3018382ca039b53d238908238bd35d1fb14f8ee # v2.1.0
+        uses: Mattraks/delete-workflow-runs@93cc6b310f2e1f16ade2cf51be59f08a95475721 # v2.1.1
         with:
           token: ${{ github.token }}
           repository: ${{ github.repository }}
