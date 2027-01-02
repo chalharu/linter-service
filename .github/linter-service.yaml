@@ -23,4 +23,4 @@ linters:
       - "actionlint/sarif_template.txt"
     preset_packages:
       - "textlint-rule-preset-ja-technical-writing@12.1.0"
-      - "@textlint-ja/textlint-rule-preset-ai-writing@1.7.2"
+      - "@textlint-ja/textlint-rule-preset-ai-writing@1.7.4"
